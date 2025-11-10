@@ -1,0 +1,39 @@
+[package]
+name = "deadlock_repl"
+version = "0.1.0"
+authors = ["Me"]
+edition = "2021"
+
+[dependencies]
+bevy = { version = "0.17", default-features = false, features = ["multi_threaded", "track_location"] }
+bevy-async-ecs = "0.9"
+closure = "0.3.0"
+crossbeam-channel = "0.5.14"
+dioxus = { version = "0.7", features = ["router", "desktop"] }
+getrandom = { version = "0.3", features = ["wasm_js"] }
+rand = "0.9.0"
+reclone = "0.1.3"
+uuid = { version = "1.17.0", features = ["v4"] }
+parking_lot = { version = "0.12", features = ["deadlock_detection"] }
+
+
+[features]
+default = ["desktop"]
+web = ["dioxus/web"]
+desktop = ["dioxus/desktop"]
+mobile = ["dioxus/mobile"]
+server = ["dioxus/server"]
+native = ["dioxus/native"]
+
+[profile.wasm-dev]
+inherits = "dev"
+opt-level = 1
+
+[profile.server-dev]
+inherits = "dev"
+
+[profile.android-dev]
+inherits = "dev"
+
+[patch.crates-io]
+dioxus = { git = "https://github.com/ealmloff/dioxus.git", branch = "fix-store-deadlock" }
